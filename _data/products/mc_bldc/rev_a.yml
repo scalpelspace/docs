@@ -1,0 +1,96 @@
+name: Rev A
+slug: rev-a
+status: preproduction  # preview | preproduction | active | nrnd | obsolete
+#released: 2027-01-01  # TODO: Shows "TBD" while unset.
+doc_id: DS-MC-BLDC-A
+doc_release: "1.0"
+#doc_updated: 2027-01-01  # TODO: Shows "WIP" while unset.
+marking: mc_bldc_pcb v0.1.0  # Silkscreen text.
+pcb: mc_bldc_pcb v0.1.0
+
+# Changes since the previous revision (shown in revision history).
+changes:
+  - Initial release.
+
+features:
+  - "**Field-oriented control (FOC)** of torque, velocity and position"
+  - "**Closed-loop feedback** via the onboard AS5147P 14-bit magnetic rotary encoder with optional external breakout"
+  - "**Overcurrent, undervoltage and thermal protection** with fault reporting to the MCU"
+  - "**CAN FD** host interface with dynamic node ID allocation"
+  - "**5 V output and CAN FD** connector"
+  - "Addressable **RGB LED** (WS2812B-2020) for status display"
+
+# `group` sets the table grouping; `id` matches rows across revisions.
+# Use min/typ/max/unit for numbers, or `value` for text.
+specs:
+  - { id: vin,         group: Power,          param: Supply voltage,       cond: "VIN", min: 5, typ: 48, max: 65, unit: V }
+  - { id: vin_abs,     group: Power,          param: "Supply voltage, absolute maximum", cond: "VIN, no operation", max: 70, unit: V }
+  - { id: i_phase_pk,  group: Motor control,  param: "Phase current, peak", cond: "Thermal limits apply", max: 16, unit: A }
+  - { id: i_sense,     group: Motor control,  param: Current sensing,      value: "Integrated, all three phases" }
+  - { id: protection,  group: Motor control,  param: Protection,           value: "Undervoltage lockout, overcurrent, cycle-by-cycle current limit" }
+  - { id: host_if,     group: Host interface, param: Interface,            value: "CAN FD" }
+  - { id: can,         group: Host interface, param: CAN,                  value: "CAN FD, 500 kbps" }
+  - { id: termination, group: Host interface, param: Bus termination,      value: "Optional split 2x 60 Ohm + 4.7 nF, not populated" }
+  - { id: encoder,     group: Devices,        param: Encoder,              value: "AS5147P absolute magnetic" }
+
+connectors:
+  - { ref: J1, name: Tag-Connect TC2050, desc: SWD programming/debug connector. }
+  - ref: J2
+    name: 5V and CAN
+    desc: "1x4 JST GH, 1.25 mm pitch. 5 V output and CAN bus."
+    pins:
+      - { pin: "1", name: 5V,   type: pwr, desc: "5 V output, approximately 650 mA available" }
+      - { pin: "2", name: CANH, type: io,  desc: CAN high }
+      - { pin: "3", name: CANL, type: io,  desc: CAN low }
+      - { pin: "4", name: GND,  type: pwr, desc: Ground }
+  - ref: J3
+    name: SPI
+    desc: "1x6 JST GH, 1.25 mm pitch. External AS5147P magnetic rotary encoder breakout."
+    pins:
+      - { pin: "1", name: CS,   type: out, desc: SPI chip select }
+      - { pin: "2", name: SCK,  type: out, desc: SPI clock }
+      - { pin: "3", name: GND,  type: pwr, desc: Ground }
+      - { pin: "4", name: 3V3,  type: pwr, desc: "3.3 V LDO output, approximately 200 mA available" }
+      - { pin: "5", name: CIPO, type: in,  desc: "SPI controller in, peripheral out" }
+      - { pin: "6", name: COPI, type: out, desc: "SPI controller out, peripheral in" }
+  - ref: J4
+    name: Power
+    desc: "1x2 pad with through-hole, 5 mm pitch. Power input."
+    pins:
+      - { pin: "1", name: VIN, type: pwr, desc: "Supply input, 65 V maximum" }
+      - { pin: "2", name: GND, type: pwr, desc: Ground }
+  - ref: J5
+    name: Motor
+    desc: "1x3 pad with through-hole, 5 mm pitch. Three-phase motor windings."
+    pins:
+      - { pin: "1", name: A, type: out, desc: Phase A }
+      - { pin: "2", name: B, type: out, desc: Phase B }
+      - { pin: "3", name: C, type: out, desc: Phase C }
+
+leds:
+  - { name: WS2812B-2020 LED, mark: None, desc: RGB addressable LED }
+
+firmware:
+  note: >-
+    Flash over SWD (see Detailed description).
+
+protocols:
+  - { name: ScalpelSpace CAN Protocol, url: /protocols/can_driver/ }
+
+# TODO: Add the files to rev-a/assets/ and uncomment. Links 404 until then.
+#downloads:
+#  - { label: Schematic, type: PDF,  file: mc_bldc_rev-a_schematic.pdf }
+#  - { label: Gerbers,   type: ZIP,  file: mc_bldc_rev-a_gerber.zip }
+#  - { label: 3D model,  type: STEP, file: mc_bldc_rev-a.step }
+
+# TODO: Example parts, replace with the actual BOM.
+bom:
+  - { mpn: "?",           mfr: "?",                desc: 32-bit MCU,                qty: 1 }
+  - { mpn: "?",           mfr: "?",                desc: Three-phase motor driver,  qty: 1 }
+  - { mpn: AS5147P,       mfr: ams-OSRAM USA INC., desc: Magnetic rotary encoder,   qty: 1 }
+  - { mpn: TJA1057BTK,    mfr: NXP USA Inc.,       desc: CAN bus transceiver,       qty: 1 }
+  - { mpn: LMR51610XDBVR, mfr: Texas Instruments,  desc: 5 V buck converter,        qty: 1 }
+  - { mpn: TLV77333PDBVR, mfr: Texas Instruments,  desc: 3.3 V LDO (300 mA),        qty: 1 }
+  - { mpn: WS2812B-2020,  mfr: (Various),          desc: PWM addressable RGB LED,   qty: 1 }
+
+errata: [ ]

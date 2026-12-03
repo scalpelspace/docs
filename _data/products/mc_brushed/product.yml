@@ -1,0 +1,39 @@
+# Product data shared by every revision. Each revision has its own file next
+# to this one (rev_a.yml, ...); the file name is the revision key.
+
+name: MC Brushed
+tagline: Closed-loop brushed DC motor controller
+codename: mc_brushed
+category: Motor control
+
+# Photo for the product cards and product page.
+image: /products/mc_brushed/rev-a/assets/mc_brushed_rev-a-top.png
+
+# Shown on the product page and at the top of every datasheet overview.
+description: >-
+  A compact brushed DC motor controller node that bridges a CAN bus host to a
+  brushed DC motor. It pairs an H-bridge motor driver (up to 38 V, 10 A peak)
+  with integrated current sensing and a quadrature encoder input for closed-loop
+  velocity and position control, letting a single CAN bus drive and monitor
+  multiple motors.
+
+# Oldest first. The last entry is the latest revision.
+revisions: [ rev_a ]
+
+# Spec ids shown in the product page's revision comparison table.
+compare: [ vin, i_motor_pk, encoder ]
+
+# Links to firmware and software, which live in their own repositories.
+repos:
+  - label: mc_brushed
+    kind: Firmware
+    url: https://github.com/scalpelspace/mc_brushed
+    desc: Official STM32 firmware, configuration macros and UART command reference.
+  - label: mc_brushed_driver
+    kind: Driver
+    url: https://github.com/scalpelspace/mc_brushed_driver
+    desc: "Host driver (CAN), source-of-truth DBC definition and message table."
+  - label: scalpelspace_bus
+    kind: Arduino library
+    url: https://github.com/scalpelspace/scalpelspace_bus
+    desc: Arduino library (CAN).

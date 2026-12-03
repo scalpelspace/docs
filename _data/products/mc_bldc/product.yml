@@ -1,0 +1,39 @@
+# Product data shared by every revision. Each revision has its own file next
+# to this one (rev_a.yml, ...); the file name is the revision key.
+
+name: MC BLDC
+tagline: Closed-loop brushless DC motor controller
+codename: mc_bldc
+category: Motor control
+
+# Photo for the product cards and product page.
+image: /products/mc_bldc/rev-a/assets/mc_bldc_rev-a-top.png
+
+# Shown on the product page and at the top of every datasheet overview.
+description: >-
+  A compact brushless DC motor controller node that bridges a CAN FD bus host to
+  a three-phase BLDC motor. It pairs an integrated three-phase power stage (up
+  to 65 V, 16 A peak) with an AS5147P magnetic rotary encoder for field-oriented
+  control (FOC) of torque, velocity and position, letting a single CAN bus drive
+  and monitor multiple motors.
+
+# Oldest first. The last entry is the latest revision.
+revisions: [ rev_a ]
+
+# Spec ids shown in the product page's revision comparison table.
+compare: [ vin, i_phase_pk, encoder ]
+
+# Links to firmware and software, which live in their own repositories.
+repos:
+  - label: mc_bldc
+    kind: Firmware
+    url: https://github.com/scalpelspace/mc_bldc
+    desc: Official STM32 firmware and configuration macros.
+  - label: mc_bldc_driver
+    kind: Driver
+    url: https://github.com/scalpelspace/mc_bldc_driver
+    desc: "Host driver (CAN), source-of-truth DBC definition and message table."
+  - label: scalpelspace_bus
+    kind: Arduino library
+    url: https://github.com/scalpelspace/scalpelspace_bus
+    desc: Arduino library (CAN).
