@@ -27,7 +27,7 @@ repos:
   - label: mc_stepper
     kind: Firmware
     url: https://github.com/scalpelspace/mc_stepper
-    desc: Official STM32L432KC firmware, configuration macros and UART command reference.
+    desc: Official STM32 firmware, configuration macros and UART command reference.
   - label: mc_stepper_driver
     kind: Driver
     url: https://github.com/scalpelspace/mc_stepper_driver

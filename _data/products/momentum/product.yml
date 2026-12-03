@@ -28,7 +28,7 @@ repos:
   - label: momentum
     kind: Firmware
     url: https://github.com/scalpelspace/momentum
-    desc: Official STM32L432KC firmware.
+    desc: Official STM32 firmware, configuration macros and UART command reference.
   - label: blasher.scalpelspace.com
     kind: Web app
     url: https://blasher.scalpelspace.com

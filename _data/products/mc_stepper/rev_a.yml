@@ -16,7 +16,7 @@ features:
   - "**Closed-loop position and velocity control** via the AS5147P 14-bit magnetic rotary encoder"
   - "**Bipolar stepper motor driver** via the TMC2209, with runtime configurable current and microstep resolution"
   - "**StallGuard** stall detection with configurable threshold"
-  - "**Classic CAN** (500 kbps) host interface with dynamic node ID allocation, driven by an STM32L432KC"
+  - "**Classic CAN** (500 kbps) host interface with dynamic node ID allocation."
   - "Single **power and CAN** connector, up to 29 V input"
   - "**UART serial interface** for development, debug and configuration, plus SWD via Tag-Connect"
   - "**GPIO connector** with 3.3 V supply for custom hardware"
