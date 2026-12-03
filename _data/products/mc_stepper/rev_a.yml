@@ -1,6 +1,6 @@
 name: Rev A
 slug: rev-a
-status: preproduction  # preview | preproduction | active | nrnd | obsolete
+status: preview  # preview | preproduction | active | nrnd | obsolete
 released: 2026-09-21
 doc_id: DS-MC-STEPPER-A
 doc_release: "1.0"
