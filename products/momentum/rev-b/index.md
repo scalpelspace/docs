@@ -7,10 +7,10 @@ nav_exclude: true
 redirect_from: /products/momentum/rel-b/
 ---
 
-<!-- Text above the details marker is the short "Overview" near the top of
-     the datasheet. Text below it becomes the "Detailed description" section,
-     placed just before "Firmware and software". The shared product
-     description comes from _data/products/momentum/product.yml. -->
+<!-- Text above the details marker is the short "Overview" near the top of the
+     datasheet. Text below it becomes the "Detailed description" section, placed
+     just before "Firmware and software". The shared product description comes
+     from _data/products/momentum/product.yml. -->
 
 Rev B moves to the BNO086 IMU (backwards compatible with the BNO085) and adds
 optional protection on the `5V` pin supply compared to Rev A.

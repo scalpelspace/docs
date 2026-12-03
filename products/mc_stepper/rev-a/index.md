@@ -7,10 +7,10 @@ nav_exclude: true
 redirect_from: /products/mc_stepper/rel-a/
 ---
 
-<!-- Text above the details marker is the short "Overview" near the top of
-     the datasheet. Text below it becomes the "Detailed description" section,
-     placed just before "Firmware and software". The shared product
-     description comes from _data/products/mc_stepper/product.yml. -->
+<!-- Text above the details marker is the short "Overview" near the top of the
+     datasheet. Text below it becomes the "Detailed description" section, placed
+     just before "Firmware and software". The shared product description comes
+     from _data/products/mc_stepper/product.yml. -->
 
 <!-- Board top and bottom, side by side. -->
 <div class="ds-figure-row">
