@@ -5,6 +5,8 @@ name: MC Brushed
 tagline: Closed-loop brushed DC motor controller
 codename: mc_brushed
 category: Motor control
+# Host interfaces, used by the product filter on the home and catalog pages.
+tags: [ CAN, UART ]
 
 # Photo for the product cards and product page.
 image: /products/mc_brushed/rev-a/assets/mc_brushed_rev-a-top.png

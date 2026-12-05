@@ -5,6 +5,8 @@ name: MC Stepper
 tagline: Closed-loop stepper motor controller
 codename: mc_stepper
 category: Motor control
+# Host interfaces, used by the product filter on the home and catalog pages.
+tags: [ CAN, UART ]
 
 # Photo for the product cards and product page.
 image: /products/mc_stepper/rev-a/assets/mc_stepper_rev-a-top.png

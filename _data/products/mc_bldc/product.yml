@@ -5,6 +5,8 @@ name: MC BLDC
 tagline: Closed-loop brushless DC motor controller
 codename: mc_bldc
 category: Motor control
+# Host interfaces, used by the product filter on the home and catalog pages.
+tags: [ CAN ]
 
 # Photo for the product cards and product page.
 image: /products/mc_bldc/rev-a/assets/mc_bldc_rev-a-top.png

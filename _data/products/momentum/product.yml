@@ -5,6 +5,8 @@ name: Momentum
 tagline: GNSS, 9-DOF IMU and barometer sensor shield
 codename: momentum
 category: Sensors
+# Host interfaces, used by the product filter on the home and catalog pages.
+tags: [ CAN, SPI, USB ]
 
 # Photo for the product cards and product page.
 image: /products/momentum/rev-b/assets/momentum_rev-b-top.png

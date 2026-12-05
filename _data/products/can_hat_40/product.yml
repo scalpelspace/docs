@@ -5,6 +5,8 @@ name: SPI-CAN 40-pin Hat
 tagline: CAN FD hat for 40-pin single-board computers
 codename: can_hat_40
 category: CAN interfaces
+# Host interfaces, used by the product filter on the home and catalog pages.
+tags: [ CAN, SPI ]
 
 # Photo for the product cards and product page.
 image: /products/can_hat_40/rev-a/assets/can_hat_40_rev-a-top.png

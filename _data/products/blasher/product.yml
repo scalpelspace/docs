@@ -5,6 +5,8 @@ name: Blasher
 tagline: USB-C firmware flash and utility tool
 codename: blasher
 category: Tools
+# Host interfaces, used by the product filter on the home and catalog pages.
+tags: [ USB, UART ]
 
 # Photo for the product cards and product page.
 image: /products/blasher/rev-a/assets/blasher_rev-a-top.png
