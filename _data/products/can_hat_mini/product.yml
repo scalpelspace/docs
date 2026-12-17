@@ -6,7 +6,7 @@ tagline: Breadboard-friendly CAN FD breakout for SPI hosts
 codename: can_hat_mini
 category: CAN interfaces
 # Host interfaces, used by the product filter on the home and catalog pages.
-tags: [ CAN, SPI ]
+tags: [ CAN, CAN FD, SPI ]
 
 # Photo for the product cards and product page.
 image: /products/can_hat_mini/rev-a/assets/can_hat_mini_rev-a-top.png
