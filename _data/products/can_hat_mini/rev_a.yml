@@ -49,8 +49,8 @@ connectors:
     desc: CAN bus connection.
     pins:
       - { pin: "1", name: GND,  type: pwr, desc: Ground }
-      - { pin: "2", name: CANH, type: io,  desc: CAN high }
-      - { pin: "3", name: CANL, type: io,  desc: CAN low }
+      - { pin: "2", name: CANL, type: io,  desc: CAN low }
+      - { pin: "3", name: CANH, type: io,  desc: CAN high }
 
 switches:
   - { ref: SW1, name: CAN termination, desc: "1 + 2 = no termination, 2 + 3 = 120 Ohm termination" }

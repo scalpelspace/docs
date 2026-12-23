@@ -58,8 +58,8 @@ connectors:
     name: Motor
     desc: "1x4 JST PA, 2 mm pitch. Bipolar stepper motor coils."
     pins:
-      - { pin: "1", name: A+, type: out, desc: Coil A positive }
-      - { pin: "2", name: A-, type: out, desc: Coil A negative }
+      - { pin: "1", name: A-, type: out, desc: Coil A negative }
+      - { pin: "2", name: A+, type: out, desc: Coil A positive }
       - { pin: "3", name: B+, type: out, desc: Coil B positive }
       - { pin: "4", name: B-, type: out, desc: Coil B negative }
   - ref: J5
@@ -68,8 +68,8 @@ connectors:
     pins:
       - { pin: "1", name: 3V3,   type: pwr, desc: "3.3 V LDO output, approximately 200 mA available" }
       - { pin: "2", name: GND,   type: pwr, desc: Ground }
-      - { pin: "3", name: GPIO1, type: io,  desc: General purpose I/O }
-      - { pin: "4", name: GPIO2, type: io,  desc: General purpose I/O }
+      - { pin: "3", name: GPIO1, type: io,  desc: General purpose I/O, net: PA1 }
+      - { pin: "4", name: GPIO2, type: io,  desc: General purpose I/O, net: PA5 }
 
 leds:
   - { name: WS2812B-2020 LED, mark: None, desc: RGB addressable LED }

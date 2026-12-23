@@ -14,7 +14,7 @@ applies_to: [ rev_a ]
 
 The recommended starting point for most users.
 
-1. Connect a stepper motor to the `Motor` connector (`A+`, `A-`, `B+`, `B-`).
+1. Connect a stepper motor to the `Motor` connector (`A-`, `A+`, `B+`, `B-`).
 2. Connect the `Power and CAN` connector to your bus (CAN high, CAN low, ground)
    and supply (VIN, **_29 V maximum_**).
     - The RGB LED lights up on initialization.
