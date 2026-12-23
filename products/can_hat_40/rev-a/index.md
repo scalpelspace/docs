@@ -30,7 +30,7 @@ redirect_from: /products/can_hat_40/rel-a/
 
 The hat bridges the host's SPI bus to the CAN bus through the MCP2518FD
 controller. By default it uses the host's SPI0 bus (CE0) with the controller
-interrupt on GPIO22, which matches the device-tree overlay shown in the Linux
+interrupt on GPIO25, which matches the device-tree overlay shown in the Linux
 setup guide.
 
 The board operates at fixed 3.3 V logic.

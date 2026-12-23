@@ -19,5 +19,5 @@ applies_to: [ rev_a ]
    MCP2518FD overlay, and bring up the CAN interface.
 
 - By default, the hat uses the host's SPI0 bus (CE0) with the controller
-  interrupt on GPIO22, which matches the device-tree overlay shown in the
+  interrupt on GPIO25, which matches the device-tree overlay shown in the
   examples.
