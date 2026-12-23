@@ -3,6 +3,7 @@ title: Getting Started
 parent: Blasher
 grand_parent: Products
 nav_order: 1
+description: Flash firmware with the web app and use the serial monitor.
 applies_to: [ rev_a ]
 ---
 

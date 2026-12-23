@@ -3,6 +3,7 @@ title: Arduino Example
 parent: SPI-CAN Breakout
 grand_parent: Products
 nav_order: 2
+description: Example classic CAN code for the Arduino Nano and similar boards.
 applies_to: [ rev_a ]
 ---
 

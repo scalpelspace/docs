@@ -5,12 +5,17 @@ layout: default
 Product landing page: shared description, revision picker/comparison,
 links to repositories and product-level guides.
 Front matter: product (key under _data/products).
+Guides are the pages whose parent is this page, in nav_order. The first one also
+gets the main button. Each card shows the guide's `description`.
 {%- endcomment -%}
 {%- assign pdata = site.data.products[page.product] -%}
 {%- assign product = pdata.product -%}
 {%- assign latest_key = product.revisions | last -%}
 {%- assign latest = pdata[latest_key] -%}
 {%- assign rev_keys = product.revisions | reverse -%}
+{%- assign guides = site.pages | where: "parent", page.title | sort:
+"nav_order" -%}
+{%- assign first_guide = guides | first -%}
 {%- capture product_url %}/products/{{ page.product }}/{% endcapture -%}
 
 <div class="product">
@@ -20,9 +25,15 @@ Front matter: product (key under _data/products).
       <h1>{{ product.name }}</h1>
       <p class="ds-tagline">{{ product.tagline }}</p>
       {{ product.description | markdownify }}
-      <p>
+      <p class="ds-actions">
+        {%- if first_guide %}
         <a class="btn btn-primary"
-           href="{{ product_url | append: latest.slug | append: '/' | relative_url }}">{{
+           href="{{ first_guide.url | relative_url }}">{{ first_guide.title
+          }}</a>
+        {%- endif %}
+        <a
+          class="btn {% if first_guide %}btn-outline{% else %}btn-primary{% endif %}"
+          href="{{ product_url | append: latest.slug | append: '/' | relative_url }}">{{
           latest.name }} datasheet (latest)</a>
       </p>
     </div>
@@ -33,6 +44,23 @@ Front matter: product (key under _data/products).
     <div class="ds-figure-placeholder">Figure: product photo</div>
     {%- endif %}
   </header>
+
+  {%- if guides.size > 0 %}
+  <h2 id="guides">Guides</h2>
+  <div class="ds-revision-cards">
+    {%- for g in guides %}
+    <a class="ds-revision-card" href="{{ g.url | relative_url }}">
+      <span class="ds-revision-card__name">{{ g.title }}</span>
+      {%- if g.description %}
+      <span class="ds-revision-card__change">{{ g.description }}</span>
+      {%- endif %}
+      {%- if g.applies_to %}
+      <span class="ds-revision-card__meta">Applies to {% for k in g.applies_to %}{{ pdata[k].name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+      {%- endif %}
+    </a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
 
   {{ content }}
 
@@ -107,21 +135,5 @@ Front matter: product (key under _data/products).
     {%- endfor %}
     </tbody>
   </table>
-  {%- endif %}
-
-  {%- assign guides = site.pages | where: "parent", page.title | sort:
-  "nav_order" %}
-  {%- if guides.size > 0 %}
-  <h2 id="guides">Guides</h2>
-  <ul>
-    {%- for g in guides %}
-    <li>
-      <a href="{{ g.url | relative_url }}">{{ g.title }}</a>
-      {%- if g.applies_to %}
-      <span class="ds-applies-inline">({% for k in g.applies_to %}{{ pdata[k].name }}{% unless forloop.last %}, {% endunless %}{% endfor %})</span>
-      {%- endif %}
-    </li>
-    {%- endfor %}
-  </ul>
   {%- endif %}
 </div>

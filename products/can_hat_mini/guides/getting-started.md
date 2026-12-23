@@ -3,6 +3,7 @@ title: Getting Started
 parent: SPI-CAN Breakout
 grand_parent: Products
 nav_order: 1
+description: Wire the board to a host, set the logic level and connect the CAN bus.
 applies_to: [ rev_a ]
 ---
 

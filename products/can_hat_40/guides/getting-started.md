@@ -3,6 +3,7 @@ title: Getting Started
 parent: SPI-CAN 40-pin Hat
 grand_parent: Products
 nav_order: 1
+description: Seat the hat, set bus termination and connect the CAN bus.
 applies_to: [ rev_a ]
 ---
 

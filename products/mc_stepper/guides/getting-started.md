@@ -3,6 +3,7 @@ title: Getting Started
 parent: MC Stepper
 grand_parent: Products
 nav_order: 1
+description: Connect a motor, power and CAN, then run the first example.
 applies_to: [ rev_a ]
 ---
 

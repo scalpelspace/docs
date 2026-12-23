@@ -3,6 +3,7 @@ title: Linux Setup
 parent: SPI-CAN 40-pin Hat
 grand_parent: Products
 nav_order: 2
+description: Enable SPI, load the overlay and bring up the CAN interface.
 applies_to: [ rev_a ]
 ---
 

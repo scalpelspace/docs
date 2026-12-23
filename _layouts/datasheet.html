@@ -10,6 +10,7 @@ taken from the page body:
 - text above the details marker  = short "Overview" (near the top)
 - text below the details marker  = "Detailed description" (just before
 "Firmware and software")
+Guides that apply to this revision (their applies_to) are linked under the title.
 The marker is an HTML comment containing only the word: details
 {%- endcomment -%}
 {%- assign pdata = site.data.products[page.product] -%}
@@ -20,6 +21,16 @@ The marker is an HTML comment containing only the word: details
 {%- assign body = content | replace: "<!-- details -->", "<!--details-->" -%}
 {%- assign body_parts = body | split: "<!--details-->" -%}
 {%- capture product_url %}/products/{{ page.product }}/{% endcapture -%}
+{%- assign product_page = site.pages | where: "url", product_url | first -%}
+{%- assign guides = site.pages | where: "parent", product_page.title | sort:
+"nav_order" -%}
+{%- capture guide_links -%}
+{%- for g in guides -%}
+{%- if g.applies_to == nil or g.applies_to contains page.revision -%}
+<a href="{{ g.url | relative_url }}">{{ g.title }}</a>
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
 
 <style>
   /* Running header/footer for print (Chrome 131+, Paged.js). */
@@ -70,6 +81,10 @@ The marker is an HTML comment containing only the word: details
       <p class="ds-kicker">{{ product.category }} · Datasheet</p>
       <h1>{{ product.name }} <span class="ds-rev">{{ rev.name }}</span></h1>
       <p class="ds-tagline">{{ product.tagline }}</p>
+      {%- if guide_links != "" %}
+      <p class="ds-guides ds-screen-only">New to this board?
+        {{ guide_links | replace: "</a><a", "</a> · <a" }}</p>
+      {%- endif %}
     </div>
     <dl class="ds-meta">
       <dt>Codename</dt>
