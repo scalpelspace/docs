@@ -170,9 +170,17 @@ The marker is an HTML comment containing only the word: details
   {%- if rev.connectors %}
   <section>
     <h2 id="connectors">Connectors and pinout</h2>
+    {%- if rev.pinout_figure %}
+    <figure class="ds-figure">
+      <img
+        src="{{ product_url | append: rev.slug | append: '/assets/' | append: rev.pinout_figure | relative_url }}"
+        alt="Connector locations and pin assignments, top view. The tables below list every pin.">
+    </figure>
+    {%- else %}
     <div class="ds-figure-placeholder ds-figure-placeholder--wide">Figure:
       connector locations (top view)
     </div>
+    {%- endif %}
     <table>
       <thead>
       <tr>
