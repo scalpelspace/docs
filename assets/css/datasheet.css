@@ -340,6 +340,17 @@ tr.ds-current td {
   margin-bottom: 0.75rem;
 }
 
+/* Single centred figure, e.g. the generated connector pinout. */
+.ds-figure {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.ds-figure img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Figures side by side, e.g. board top and bottom. Each child is a <figure>
    holding an <img> (or a placeholder) and an optional <figcaption>. */
 .ds-figure-row {
