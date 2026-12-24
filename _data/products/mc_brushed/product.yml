@@ -14,7 +14,7 @@ image: /products/mc_brushed/rev-a/assets/mc_brushed_rev-a-top.png
 # Shown on the product page and at the top of every datasheet overview.
 description: >-
   A compact brushed DC motor controller node that bridges a CAN bus host to a
-  brushed DC motor. It pairs an H-bridge motor driver (up to 38 V, 10 A peak)
+  brushed DC motor. It pairs an H-bridge motor driver (up to 29 V, 10 A peak)
   with integrated current sensing and a quadrature encoder input for closed-loop
   velocity and position control, letting a single CAN bus drive and monitor
   multiple motors.

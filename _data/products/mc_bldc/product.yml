@@ -15,7 +15,7 @@ image: /products/mc_bldc/rev-a/assets/mc_bldc_rev-a-top.png
 description: >-
   A compact brushless DC motor controller node that bridges a CAN FD bus host to
   a three-phase BLDC motor. It pairs an integrated three-phase power stage (up
-  to 65 V, 16 A peak) with an AS5147P magnetic rotary encoder for field-oriented
+  to 55 V, 16 A peak) with an AS5147P magnetic rotary encoder for field-oriented
   control (FOC) of torque, velocity and position, letting a single CAN bus drive
   and monitor multiple motors.
 

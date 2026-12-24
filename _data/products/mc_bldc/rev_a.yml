@@ -23,7 +23,7 @@ features:
 # `group` sets the table grouping; `id` matches rows across revisions.
 # Use min/typ/max/unit for numbers, or `value` for text.
 specs:
-  - { id: vin,         group: Power,          param: Supply voltage,       cond: "VIN", min: 5, typ: 48, max: 65, unit: V }
+  - { id: vin,         group: Power,          param: Supply voltage,       cond: "VIN", min: 5, typ: 48, max: 55, unit: V }
   - { id: vin_abs,     group: Power,          param: "Supply voltage, absolute maximum", cond: "VIN, no operation", max: 70, unit: V }
   - { id: i_phase_pk,  group: Motor control,  param: "Phase current, peak", cond: "Thermal limits apply", max: 16, unit: A }
   - { id: i_sense,     group: Motor control,  param: Current sensing,      value: "Integrated, all three phases" }
@@ -57,7 +57,7 @@ connectors:
     name: Power
     desc: "1x2 pad with through-hole, 5 mm pitch. Power input."
     pins:
-      - { pin: "1", name: VIN, type: pwr, desc: "Supply input, 65 V maximum" }
+      - { pin: "1", name: VIN, type: pwr, desc: "Supply input, 55 V maximum" }
       - { pin: "2", name: GND, type: pwr, desc: Ground }
   - ref: J5
     name: Motor

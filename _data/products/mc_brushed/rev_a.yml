@@ -25,7 +25,7 @@ features:
 # `group` sets the table grouping; `id` matches rows across revisions.
 # Use min/typ/max/unit for numbers, or `value` for text.
 specs:
-  - { id: vin,         group: Power,          param: Supply voltage,     cond: "VIN", min: 5, typ: 12, max: 38, unit: V }
+  - { id: vin,         group: Power,          param: Supply voltage,     cond: "VIN", min: 5, typ: 12, max: 29, unit: V }
   - { id: vin_abs,     group: Power,          param: "Supply voltage, absolute maximum", cond: "VIN, no operation", max: 40, unit: V }
   - { id: i_motor_pk,  group: Motor control,  param: "Motor current, peak", cond: "Thermal limits apply", max: 10, unit: A }
   - { id: i_reg,       group: Motor control,  param: Current regulation, value: "Approximately 4, 5.4, 6.5 or 7 A (typical)" }
@@ -69,7 +69,7 @@ connectors:
     name: Power and Motor
     desc: "1x4 pad with through-hole, 5 mm pitch. Supply input and brushed motor connections."
     pins:
-      - { pin: "1", name: VIN,  type: pwr, desc: "Supply input, 38 V maximum" }
+      - { pin: "1", name: VIN,  type: pwr, desc: "Supply input, 29 V maximum" }
       - { pin: "2", name: GND,  type: pwr, desc: Ground }
       - { pin: "3", name: OUT1, type: out, desc: Motor output 1 }
       - { pin: "4", name: OUT2, type: out, desc: Motor output 2 }
