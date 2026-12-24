@@ -660,7 +660,8 @@ tr.ds-current td {
   margin: 1rem 0 0;
 }
 
-.ds-filter[hidden], .ds-catalog-card[hidden], .ds-filter__empty[hidden] {
+.ds-filter[hidden], .ds-catalog-card[hidden], .ds-filter__empty[hidden],
+.ds-filter__reset[hidden] {
   display: none;
 }
 
@@ -711,6 +712,29 @@ tr.ds-current td {
   .ds-chip[aria-pressed="true"] {
     color: #1b1b1f;
   }
+}
+
+.ds-filter__summary {
+  display: flex;
+  flex-basis: 100%;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ds-muted);
+}
+
+.ds-filter__reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ds-filter__reset:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
 }
 
 .ds-catalog-card__tags {

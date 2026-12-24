@@ -2,126 +2,227 @@
 Product card grid: one card per product in _data/products. Shows the
 product photo when product.yml sets `image`, otherwise a placeholder.
 
-Filter chips above the grid are built from each product's `category` and
-`tags`. Picking one hides the cards that don't match; the choice is kept in
-the URL hash (e.g. #filter=motor-control) so a filtered view can be linked.
+Filter chips above the grid form independent, multi-select facets: release
+status (of the latest revision), category and interface (`tags`). A card must
+match every facet; within a facet any picked chip will do, and a facet with
+nothing picked matches everything. `data-default` on a facet lists the chips
+picked initially. The choice is kept in the URL hash when it differs from the
+defaults (e.g. #status=active,preproduction&category=motor-control, or
+#status=any) so a filtered view can be linked.
 Without JavaScript the chips stay hidden and every card shows.
-Usage: {% include datasheet/product_cards.html %}
-{%- endcomment -%}
-{%- assign all_categories = "" | split: "" %}
-{%- assign all_tags = "" | split: "" %}
-{%- for entry in site.data.products %}
-{%- assign all_categories = all_categories | push: entry[1].product.category %}
-{%- for t in entry[1].product.tags %}
-{%- assign all_tags = all_tags | push: t %}
-{%- endfor %}
-{%- endfor %}
-{%- assign all_categories = all_categories | compact | uniq | sort %}
-{%- assign all_tags = all_tags | compact | uniq | sort %}
-<div class="ds-filter" data-ds-filter hidden>
-  <div class="ds-filter__group" role="group" aria-label="Filter by category">
-    <span class="ds-filter__label">Category</span>
-    <button type="button" class="ds-chip" data-filter="all" aria-pressed="true">
-      All
-    </button>
-    {%- for c in all_categories %}
-    <button type="button" class="ds-chip" data-filter="{{ c | slugify }}"
-            aria-pressed="false">{{ c }}
-    </button>
-    {%- endfor %}
-  </div>
-  {%- if all_tags.size > 0 %}
-  <div class="ds-filter__group" role="group" aria-label="Filter by interface">
-    <span class="ds-filter__label">Interface</span>
-    {%- for t in all_tags %}
-    <button type="button" class="ds-chip" data-filter="{{ t | slugify }}"
-            aria-pressed="false">{{ t }}
-    </button>
-    {%- endfor %}
-  </div>
-  {%- endif %}
-</div>
-<div class="ds-catalog" data-ds-catalog>
+
+To add a facet: add a ds-filter__group with a `data-facet` name below, and a
+matching data-
+<name> attribute (space separated slugs) on the cards.
+  Usage: {% include datasheet/product_cards.html %}
+  {%- endcomment -%}
+  {%- assign status_order = "active,preview,preproduction,nrnd,obsolete" |
+  split: "," %}
+  {%- assign all_statuses = "" | split: "" %}
+  {%- assign all_categories = "" | split: "" %}
+  {%- assign all_tags = "" | split: "" %}
   {%- for entry in site.data.products %}
-  {%- assign key = entry[0] %}
-  {%- assign pdata = entry[1] %}
-  {%- assign product = pdata.product %}
-  {%- assign latest_key = product.revisions | last %}
-  {%- assign latest = pdata[latest_key] %}
-  {%- capture filter_keys %}{{ product.category | slugify }}{% for t in
-  product.tags %} {{ t | slugify }}{% endfor %}{% endcapture %}
-  <a class="ds-catalog-card" data-filter-keys="{{ filter_keys | strip }}"
-     href="{{ '/products/' | append: key | append: '/' | relative_url }}">
-    {%- if product.image %}
-    <img class="ds-catalog-card__photo" src="{{ product.image | relative_url }}"
-         alt="{{ product.name }}">
-    {%- else %}
-    <div class="ds-figure-placeholder ds-figure-placeholder--thumb">Photo</div>
-    {%- endif %}
-    <span class="ds-kicker">{{ product.category }}</span>
-    <span class="ds-catalog-card__name">{{ product.name }}</span>
-    <span class="ds-catalog-card__tagline">{{ product.tagline }}</span>
-    {%- if product.tags.size > 0 %}
-    <span class="ds-catalog-card__tags">{% for t in product.tags %}<span
-      class="ds-tag">{{ t }}</span>{% endfor %}</span>
-    {%- endif %}
-    <span class="ds-catalog-card__meta">Latest: {{ latest.name }} {% include datasheet/status_badge.html status=latest.status %} · {{ product.revisions.size }} revision{% if product.revisions.size != 1 %}s{% endif %}</span>
-  </a>
+  {%- assign latest_key = entry[1].product.revisions | last %}
+  {%- assign all_statuses = all_statuses | push: entry[1][latest_key].status %}
+  {%- assign all_categories = all_categories | push: entry[1].product.category
+  %}
+  {%- for t in entry[1].product.tags %}
+  {%- assign all_tags = all_tags | push: t %}
   {%- endfor %}
-</div>
-<p class="ds-filter__empty" data-ds-filter-empty hidden>No products match this
-  filter.</p>
-<script>
-  (function () {
-    var bar = document.querySelector('[data-ds-filter]');
-    var grid = document.querySelector('[data-ds-catalog]');
-    if (!bar || !grid) return;
-    var chips = bar.querySelectorAll('.ds-chip');
-    var cards = grid.querySelectorAll('.ds-catalog-card');
-    var empty = document.querySelector('[data-ds-filter-empty]');
+  {%- endfor %}
+  {%- assign all_categories = all_categories | compact | uniq | sort %}
+  {%- assign all_tags = all_tags | compact | uniq | sort %}
+  <div class="ds-filter" data-ds-filter hidden>
+    <div class="ds-filter__group" role="group" aria-label="Filter by status"
+         data-facet="status" data-default="active preview">
+      <span class="ds-filter__label">Status</span>
+      {%- for s in status_order %}
+      {%- if all_statuses contains s %}
+      {%- capture status_label %}{% include datasheet/status_badge.html status=s
+      %}{% endcapture %}
+      <button type="button" class="ds-chip" data-value="{{ s }}"
+              aria-pressed="false">{{ status_label | strip_html | strip }}
+      </button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+    <div class="ds-filter__group" role="group" aria-label="Filter by category"
+         data-facet="category">
+      <span class="ds-filter__label">Category</span>
+      {%- for c in all_categories %}
+      <button type="button" class="ds-chip" data-value="{{ c | slugify }}"
+              aria-pressed="false">{{ c }}
+      </button>
+      {%- endfor %}
+    </div>
+    {%- if all_tags.size > 0 %}
+    <div class="ds-filter__group" role="group" aria-label="Filter by interface"
+         data-facet="interface">
+      <span class="ds-filter__label">Interface</span>
+      {%- for t in all_tags %}
+      <button type="button" class="ds-chip" data-value="{{ t | slugify }}"
+              aria-pressed="false">{{ t }}
+      </button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="ds-filter__summary">
+      <span role="status" data-ds-filter-count></span>
+      <button type="button" class="ds-filter__reset" data-ds-filter-reset
+              hidden>Reset filters
+      </button>
+    </div>
+  </div>
+  <div class="ds-catalog" data-ds-catalog>
+    {%- for entry in site.data.products %}
+    {%- assign key = entry[0] %}
+    {%- assign pdata = entry[1] %}
+    {%- assign product = pdata.product %}
+    {%- unless product %}{% continue %}{% endunless %}
+    {%- assign latest_key = product.revisions | last %}
+    {%- assign latest = pdata[latest_key] %}
+    {%- capture tag_keys %}{% for t in product.tags %} {{ t | slugify }}{%
+    endfor %}{% endcapture %}
+    <a class="ds-catalog-card" data-status="{{ latest.status }}"
+       data-category="{{ product.category | slugify }}"
+       data-interface="{{ tag_keys | strip }}"
+       href="{{ '/products/' | append: key | append: '/' | relative_url }}">
+      {%- if product.image %}
+      <img class="ds-catalog-card__photo"
+           src="{{ product.image | relative_url }}"
+           alt="{{ product.name }}">
+      {%- else %}
+      <div class="ds-figure-placeholder ds-figure-placeholder--thumb">Photo
+      </div>
+      {%- endif %}
+      <span class="ds-kicker">{{ product.category }}</span>
+      <span class="ds-catalog-card__name">{{ product.name }}</span>
+      <span class="ds-catalog-card__tagline">{{ product.tagline }}</span>
+      {%- if product.tags.size > 0 %}
+      <span class="ds-catalog-card__tags">{% for t in product.tags %}<span
+        class="ds-tag">{{ t }}</span>{% endfor %}</span>
+      {%- endif %}
+      <span class="ds-catalog-card__meta">Latest: {{ latest.name }} {% include datasheet/status_badge.html status=latest.status %} · {{ product.revisions.size }} revision{% if product.revisions.size != 1 %}s{% endif %}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="ds-filter__empty" data-ds-filter-empty hidden>No products match
+    these
+    filters.</p>
+  <script>
+    (function () {
+      var bar = document.querySelector('[data-ds-filter]');
+      var grid = document.querySelector('[data-ds-catalog]');
+      if (!bar || !grid) return;
+      var cards = Array.from(grid.querySelectorAll('.ds-catalog-card'));
+      var empty = document.querySelector('[data-ds-filter-empty]');
+      var count = bar.querySelector('[data-ds-filter-count]');
+      var reset = bar.querySelector('[data-ds-filter-reset]');
 
-    function apply(key, updateHash) {
-      var valid = false;
-      chips.forEach(function (c) {
-        if (c.dataset.filter === key) valid = true;
-      });
-      if (!valid) key = 'all';
-      chips.forEach(function (c) {
-        c.setAttribute('aria-pressed', c.dataset.filter === key ? 'true' : 'false');
-      });
-      var shown = 0;
-      cards.forEach(function (card) {
-        var keys = card.dataset.filterKeys.split(' ');
-        var match = key === 'all' || keys.indexOf(key) !== -1;
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      if (empty) empty.hidden = shown !== 0;
-      if (updateHash) {
-        var url = key === 'all' ? location.pathname + location.search
-          : '#filter=' + key;
-        history.replaceState(null, '', url);
+      function words(s) {
+        return (s || '').split(' ').filter(Boolean);
       }
-    }
 
-    function fromHash() {
-      var m = location.hash.match(/^#filter=([\w-]+)$/);
-      return m ? m[1] : 'all';
-    }
+      var facets = Array.from(bar.querySelectorAll('[data-facet]')).map(function (el) {
+        var chips = Array.from(el.querySelectorAll('.ds-chip'));
+        var facet = {
+          name: el.dataset.facet,
+          chips: chips,
+          /* Keep known values only, in chip order. */
+          clean: function (values) {
+            return chips.map(function (c) {
+              return c.dataset.value;
+            }).filter(function (v) {
+              return values.indexOf(v) !== -1;
+            });
+          }
+        };
+        facet.defaults = facet.clean(words(el.dataset.default));
+        facet.picked = facet.defaults;
+        return facet;
+      });
 
-    bar.addEventListener('click', function (e) {
-      var chip = e.target.closest('.ds-chip');
-      if (!chip) return;
-      var key = chip.dataset.filter;
-      /* Clicking the active chip again clears the filter. */
-      if (chip.getAttribute('aria-pressed') === 'true') key = 'all';
-      apply(key, true);
-    });
-    window.addEventListener('hashchange', function () {
-      apply(fromHash(), false);
-    });
+      function isDefault(f) {
+        return f.picked.join() === f.defaults.join();
+      }
 
-    bar.hidden = false;
-    apply(fromHash(), false);
-  })();
-</script>
+      function render() {
+        facets.forEach(function (f) {
+          f.chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', String(f.picked.indexOf(c.dataset.value) !== -1));
+          });
+        });
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = facets.every(function (f) {
+            return !f.picked.length || words(card.dataset[f.name]).some(function (v) {
+              return f.picked.indexOf(v) !== -1;
+            });
+          });
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' products';
+        reset.hidden = facets.every(isDefault);
+        if (empty) empty.hidden = shown !== 0;
+      }
+
+      function readHash() {
+        var params = new URLSearchParams(location.hash.slice(1));
+        /* Older links used a single #filter=<category or interface>. */
+        var legacy = params.get('filter');
+        facets.forEach(function (f) {
+          var value = params.get(f.name);
+          if (value === 'any') {
+            f.picked = [];
+            return;
+          }
+          var picked = f.clean((value || legacy || '').split(','));
+          f.picked = picked.length ? picked : f.defaults;
+        });
+      }
+
+      function writeHash() {
+        var parts = facets.filter(function (f) {
+          return !isDefault(f);
+        }).map(function (f) {
+          return f.name + '=' + (f.picked.join(',') || 'any');
+        });
+        history.replaceState(null, '', parts.length ? '#' + parts.join('&')
+          : location.pathname + location.search);
+      }
+
+      facets.forEach(function (f) {
+        f.chips.forEach(function (c) {
+          c.addEventListener('click', function () {
+            var v = c.dataset.value;
+            f.picked = f.picked.indexOf(v) === -1 ? f.clean(f.picked.concat(v))
+              : f.picked.filter(function (p) {
+                return p !== v;
+              });
+            render();
+            writeHash();
+          });
+        });
+      });
+      reset.addEventListener('click', function () {
+        facets.forEach(function (f) {
+          f.picked = f.defaults;
+        });
+        render();
+        writeHash();
+        /* The button just hid itself, so keep keyboard focus in the bar. */
+        facets[0].chips[0].focus();
+      });
+      window.addEventListener('hashchange', function () {
+        /* Ignore plain heading anchors, they are not filter changes. */
+        if (location.hash && location.hash.indexOf('=') === -1) return;
+        readHash();
+        render();
+      });
+
+      readHash();
+      render();
+      bar.hidden = false;
+    })();
+  </script>
