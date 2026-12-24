@@ -1,0 +1,50 @@
+# Product data shared by every revision. Each revision has its own file next
+# to this one (rev_a.yml, ...); the file name is the revision key.
+
+name: Momentum Pro
+tagline: Deployment-ready GNSS, 9-DOF IMU and barometer sensor node
+codename: momentum_pro
+category: Sensors
+# Host interfaces, used by the product filter on the home and catalog pages.
+tags: [ CAN, SPI, UART ]
+
+# Photo for the product cards and product page.
+image: /products/momentum_pro/rev-a/assets/momentum_pro_rev-a-top.png
+
+# Shown on the product page and at the top of every datasheet overview.
+description: >-
+  A more deployment-ready version of [Momentum](/products/momentum/) that
+  bridges a CAN or SPI host to sensor telemetry. It combines the same 9-DOF IMU,
+  multi-constellation GNSS and barometric pressure sensor on a compact
+  standalone board, powered directly from a supply of up to 29 V. The USB-C
+  serial interface is replaced by the standard ScalpelSpace 5-pin
+  `UART breakout` for use with [Blasher](/products/blasher/).
+
+# Oldest first. The last entry is the latest revision.
+revisions: [ rev_a ]
+
+# Spec ids shown in the product page's revision comparison table.
+compare: [ vin, imu, gnss, baro ]
+
+# Links to firmware and software, which live in their own repositories.
+repos:
+  - label: momentum
+    kind: Firmware
+    url: https://github.com/scalpelspace/momentum
+    desc: "Official STM32 firmware (shared with Momentum), configuration macros and UART command reference."
+  - label: blasher.scalpelspace.com
+    kind: Web app
+    url: https://blasher.scalpelspace.com
+    desc: "In-browser firmware flashing over the STM32 UART bootloader and a serial monitor."
+  - label: momentum_driver
+    kind: Driver
+    url: https://github.com/scalpelspace/momentum_driver
+    desc: Host driver (SPI/CAN).
+  - label: scalpelspace_momentum
+    kind: Arduino library
+    url: https://github.com/scalpelspace/scalpelspace_momentum
+    desc: Arduino library (SPI).
+  - label: scalpelspace_bus
+    kind: Arduino library
+    url: https://github.com/scalpelspace/scalpelspace_bus
+    desc: Arduino library (CAN).

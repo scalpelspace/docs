@@ -1,0 +1,117 @@
+name: Rev A
+slug: rev-a
+status: preproduction  # preview | preproduction | active | nrnd | obsolete
+#released: 2027-01-01  # TODO: Shows "TBD" while unset.
+doc_id: DS-MOMENTUM-PRO-A
+doc_release: "1.0"
+#doc_updated: 2027-01-01  # TODO: Shows "WIP" while unset.
+marking: momentum_pro_pcb v0.1.0  # Silkscreen text.
+pcb: momentum_pro_pcb v0.1.0
+
+# Changes since the previous revision (shown in revision history).
+changes:
+  - Initial release.
+
+features:
+  - "**9-DOF IMU** via the BNO086"
+  - "**Multi-constellation GNSS** via the SAM-M10Q"
+  - "**24-bit barometric pressure sensor** via the BMP390"
+  - "**Classic CAN or SPI** host interface, driven by an STM32L432KC sensor hub"
+  - "**Direct VIN supply** up to 29 V, with TVS diode transient protection"
+  - "Combined **power and CAN** connector (Molex Nano-Fit)"
+  - "Standard 5-pin **UART breakout** for firmware update and serial with Blasher, plus SWD via Tag-Connect"
+  - "**I2C connector** with 3.3 V supply"
+  - "Addressable **RGB LED** (WS2812B-2020) for status display"
+
+# `group` sets the table grouping; `id` matches rows across revisions.
+# Use min/typ/max/unit for numbers, or `value` for text.
+specs:
+  # TODO: Add the typical supply voltage.
+  - { id: vin,         group: Power,          param: Supply voltage,    cond: "VIN", min: 6, max: 29, unit: V }
+  - { id: supply_prot, group: Power,          param: VIN protection,    value: "TVS diode (SMAJ30A)" }
+  - { id: v5,          group: Power,          param: 5 V rail,          value: "Onboard buck converter (LMR51610)" }
+  - { id: v33,         group: Power,          param: 3.3 V rail,        value: "Onboard LDO (TLV77333), output on the SPI and I2C connectors" }
+  - { id: host_if,     group: Host interface, param: Interface,         value: "Classic CAN, SPI or UART serial" }
+  - { id: can,         group: Host interface, param: CAN,               value: "Classic CAN, 500 kbps (87.5% sample point)" }
+  - { id: termination, group: Host interface, param: Bus termination,   value: "Optional split 2x 60 Ohm + 4.7 nF, not populated" }
+  - { id: logic,       group: Host interface, param: SPI logic level,   value: "3.3 V" }
+  - { id: uart,        group: Host interface, param: UART,              value: "USART1, 115200 bps, 3.3 V logic" }
+  - { id: imu,         group: Devices,        param: IMU,               value: BNO086 }
+  - { id: gnss,        group: Devices,        param: GNSS module,       value: SAM-M10Q }
+  - { id: baro,        group: Devices,        param: Barometer,         value: BMP390 }
+  - { id: size,        group: Mechanical,     param: Board dimensions,  value: "40 mm x 55 mm" }
+
+connectors:
+  - { ref: J1, name: Tag-Connect TC2050, desc: SWD programming/debug connector. }
+  - ref: J2
+    name: UART breakout
+    desc: "1x5, 2.54 mm pitch, header not populated. Serial interface and UART bootloader control."
+    pins:
+      - { pin: "1", name: USART1_TX, type: out, desc: UART transmit }
+      - { pin: "2", name: USART1_RX, type: in,  desc: UART receive }
+      - { pin: "3", name: GND,       type: pwr, desc: Ground }
+      - { pin: "4", name: BOOT0,     type: in,  desc: "Assert high to enter the bootloader on reset" }
+      - { pin: "5", name: NRESET,    type: in,  desc: STM32 reset }
+  - ref: J3
+    name: Power and CAN
+    desc: "1x4 Molex Nano-Fit, 2.5 mm pitch. Supply input and CAN bus."
+    pins:
+      - { pin: "1", name: CANH, type: io,  desc: CAN high }
+      - { pin: "2", name: CANL, type: io,  desc: CAN low }
+      - { pin: "3", name: GND,  type: pwr, desc: Ground }
+      - { pin: "4", name: VIN,  type: pwr, desc: "Supply input, 6 V to 29 V" }
+  - ref: J4
+    name: SPI
+    desc: "1x6 JST GH, 1.25 mm pitch. SPI host interface (3.3 V logic)."
+    pins:
+      - { pin: "1", name: CS,   type: in,  desc: SPI chip select }
+      - { pin: "2", name: SCK,  type: in,  desc: SPI clock }
+      - { pin: "3", name: GND,  type: pwr, desc: Ground }
+      - { pin: "4", name: 3V3,  type: pwr, desc: "3.3 V LDO output" }
+      - { pin: "5", name: CIPO, type: out, desc: "SPI controller in, peripheral out" }
+      - { pin: "6", name: COPI, type: in,  desc: "SPI controller out, peripheral in" }
+  - ref: J5
+    name: I2C
+    desc: "1x4 JST GH, 1.25 mm pitch. I2C bus (3.3 V logic), shared with the onboard BMP390."
+    pins:
+      - { pin: "1", name: GND, type: pwr, desc: Ground }
+      - { pin: "2", name: 3V3, type: pwr, desc: "3.3 V LDO output" }
+      - { pin: "3", name: SDA, type: io,  desc: I2C data }
+      - { pin: "4", name: SCL, type: io,  desc: I2C clock }
+
+switches:
+  - { ref: JP1, name: BNO086 clock select, desc: "Open = crystal, closed = external/internal" }
+  - { ref: JP2, name: BMP390 I2C address,  desc: "Open = 0x76, closed = 0x77" }
+
+leds:
+  - { name: WS2812B-2020 LED, mark: None, desc: RGB addressable LED }
+
+batteries:
+  - { ref: BT1, name: CR1220 battery cell, desc: u-blox GNSS RTC and ephemeris RAM }
+
+firmware:
+  note: >-
+    Runs the same momentum firmware as Momentum. Flash over the UART bootloader
+    with Blasher or over SWD (see Detailed description).
+
+protocols:
+  - { name: ScalpelSpace CAN Protocol, url: /protocols/can_driver/ }
+
+# TODO: Add the files to rev-a/assets/ and uncomment. Links 404 until then.
+#downloads:
+#  - { label: Schematic, type: PDF,  file: momentum_pro_rev-a_schematic.pdf }
+#  - { label: Gerbers,   type: ZIP,  file: momentum_pro_rev-a_gerber.zip }
+#  - { label: 3D model,  type: STEP, file: momentum_pro_rev-a.step }
+
+bom:
+  - { mpn: STM32L432KCU6, mfr: STMicroelectronics,        desc: 32-bit MCU,                          qty: 1 }
+  - { mpn: BNO086,        mfr: "CEVA Technologies, Inc.", desc: 9-DOF IMU,                           qty: 1 }
+  - { mpn: BMP390,        mfr: Bosch Sensortec,           desc: Barometric pressure sensor,          qty: 1 }
+  - { mpn: SAM-M10Q,      mfr: u-blox,                    desc: "RF receiver Galileo, GLONASS, GPS", qty: 1 }
+  - { mpn: TJA1057BTK,    mfr: NXP USA Inc.,              desc: CAN bus transceiver,                 qty: 1 }
+  - { mpn: LMR51610XDBVR, mfr: Texas Instruments,         desc: 5 V buck converter,                  qty: 1 }
+  - { mpn: TLV77333PDBVR, mfr: Texas Instruments,         desc: 3.3 V LDO (300 mA),                  qty: 1 }
+  - { mpn: SMAJ30A-13-F,  mfr: Diodes Incorporated,       desc: Supply input TVS diode,              qty: 1 }
+  - { mpn: WS2812B-2020,  mfr: (Various),                 desc: PWM addressable RGB LED,             qty: 1 }
+
+errata: [ ]
