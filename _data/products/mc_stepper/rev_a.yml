@@ -100,4 +100,16 @@ bom:
   - { mpn: TLV77333PDBVR, mfr: Texas Instruments,                    desc: 3.3 V LDO (300 mA),        qty: 1 }
   - { mpn: WS2812B-2020,  mfr: (Various),                            desc: PWM addressable RGB LED,   qty: 1 }
 
-errata: [ ]
+errata:
+  - id: E1
+    title: Incorrect TVS diode part number in the design files
+    desc: >-
+      The Rev A design files, specifically the schematic incorrectly specifies
+      the supply input TVS diode (D1) as SMAJ15A-13-F. The correct part is
+      SMAJ30A-13-F. The SMAJ15A-13-F has a 15 V working voltage and is not
+      suitable for the full supply voltage range of up to 29 V.
+    workaround: >-
+      Fit SMAJ30A-13-F as D1 when building from the Rev A files. If a board has
+      SMAJ15A-13-F fitted, replace it with SMAJ30A-13-F or keep the supply
+      voltage at 15 V or below.
+    fixed_in: Following revision release
